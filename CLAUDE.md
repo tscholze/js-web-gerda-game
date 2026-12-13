@@ -7,12 +7,12 @@ Gerda is a small 2D jump'n'run for the browser about a giraffe whose long neck m
 - **No dependencies, no build step.** Plain HTML, CSS and JavaScript. The game must run by double-clicking `index.html` (`file://`), so use classic `<script>` files: no ES modules, no `fetch`, no external URLs.
 - **No image or audio files in the game.** Graphics are canvas paths, sounds are WebAudio. Only `docs/images/` holds pictures, for the README.
 - **No third-party brands.** Names, characters, shapes and melodies must be original.
-- **Language:** in-game texts, code comments and `docs/KONZEPT.md` are German, with real umlauts. `README.md` and this file are English.
+- **Languages:** the game is in English (default) and German. Never put visible text into the game code: add it to both `js/lang/en.js` and `js/lang/de.js` and read it with `G.tr(key)` or `G.texts()`. Code comments and `docs/KONZEPT.md` are German, with real umlauts. `README.md`, `CHANGELOG.md` and this file are English.
 - **Tone:** friendly and encouraging. Never joke at the expense of a limitation, and do not present Gerda's neck as something to be cured. No blood, no time limit.
 
 ## Running and testing
 
-- Play: open `index.html`. `index.html?debug` unlocks all levels.
+- Play: open `index.html`. `index.html?debug` unlocks all levels, `index.html?lang=de` starts in German.
 - Test: open `tests/index.html` and wait about 30 seconds for "Alles in Ordnung." It runs the rule tests (`tests/rules.js`) and a solver (`tests/solver.js`) that proves with the real physics that every goal and panda is reachable. Run it after every change to levels, physics or rules.
 - `tests/bot.js` plays levels including enemies. In the console of the test page: `Gerda.bot(1)` (index into `Gerda.STAGES`).
 - There is no Node tooling. For visual changes, look at the result in a browser.
@@ -24,11 +24,13 @@ Everything hangs on the global `window.Gerda` (`G` inside each file). The script
 | File | Responsibility |
 |---|---|
 | `js/core.js` | Constants, keyboard, save game, progress |
+| `js/i18n.js` | Language selection, `G.tr`, page title and labels |
+| `js/lang/en.js`, `js/lang/de.js` | All visible texts, same structure in both files |
 | `js/audio.js` | Sounds, melodies, reading aloud |
 | `js/art.js` | Characters and items; origin is the middle of the feet, facing right |
 | `js/scenery.js` | Backgrounds, tiles, water, world map |
-| `js/levels.js` | Stages as ASCII maps, legend at the top of the file |
-| `js/story.js` | Story scenes and messages |
+| `js/levels.js` | Stages as ASCII maps, legend at the top of the file; names and tips come from `js/lang/` |
+| `js/story.js` | Story scenes (who stands where); the texts are in `js/lang/` in the same order |
 | `js/player.js` | Gerda's physics |
 | `js/entities.js`, `js/bosses.js` | Enemies, items, projectiles, bosses |
 | `js/world.js` | Game rules, camera, HUD |
@@ -48,4 +50,8 @@ Everything hangs on the global `window.Gerda` (`G` inside each file). The script
 
 ## Deployment
 
-Every push to `main` publishes `index.html`, `css/` and `js/` to GitHub Pages (`.github/workflows/pages.yml`). If the game needs another top-level folder, add it to the "Collect game files" step.
+Every push to `main` publishes `index.html`, `css/` and `js/` to GitHub Pages (`.github/workflows/pages.yml`). If the game needs another top-level folder, add it to the "Collect game files" step, and to the "Pack game" step in `.github/workflows/release.yml`.
+
+## Releases
+
+Add a section `## [x.y] - date` to `CHANGELOG.md`, commit, then push an annotated tag `vx.y`. The release workflow creates the GitHub release from that section and attaches a ZIP file. It fails if the section is missing.

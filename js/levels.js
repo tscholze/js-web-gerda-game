@@ -5,7 +5,7 @@
  *
  *   .  leer              #  Boden            X  Stein            =  Plattform (von unten durchlässig)
  *   ~  Wasser            ^  Dornen           V  Ranke            O  Sprungpilz
- *   S  Start             F  Zielflagge       C  Laterne          T  Tipp von Professor Funzel
+ *   S  Start             F  Zielflagge       C  Laterne          T  Tipp von Professor Funzel (Texte in js/lang/)
  *   P  Panda im Käfig    c  Kirsche          a  Banane           r  Regenbogen       f  Frucht
  *   b  Fledermaus        B  Fledermaus mit Stein                 p  Stachelschwein
  *   n  Schnecke          j  Qualle (im Wasser)                   Z  Boss
@@ -18,15 +18,7 @@
 
   G.STAGES = [
     /* ------------------------------------------------ 1-1 */
-    { id: '1-1', area: 1, name: 'Pandadorf', theme: 'village', song: 'meadow', map: [130, 372],
-      tips: [
-        'Hallo Gerda! Ich bin Professor Funzel. Mit den Pfeiltasten läufst du, mit Shift rennst du.',
-        'Mit der Leertaste springst du. Halte sie länger gedrückt, dann springst du höher!',
-        'Kirschen! Davon wächst dein Hals. Gleich wartet auch ein Panda: Berühre den Käfig, um ihn zu befreien.',
-        'Uff, niedrig! Bananen magst du nicht, aber dein Hals wird davon kürzer. Dann passt du hindurch.',
-        'Friss den Regenbogen und spucke ihn mit X auf freche Fledermäuse!',
-        'Boing! Auf Sprungpilzen kommst du ganz hoch hinaus.'
-      ],
+    { id: '1-1', area: 1, theme: 'village', song: 'meadow', map: [130, 372],
       map2d: [`
 ..................f.....
 ..............f.f.......
@@ -103,12 +95,7 @@
     },
 
     /* ------------------------------------------------ 1-2 */
-    { id: '1-2', area: 1, name: 'Tiefer Fluss', theme: 'river', song: 'river', map: [262, 424],
-      tips: [
-        'Durch flaches Wasser kannst du waten, solange dein Kopf herausschaut.',
-        'Hier ist es tief! Friss Kirschen, bis dein Hals ganz lang ist. Und Vorsicht, Quallen!',
-        'Da oben sitzt jemand. Ohne Umhang kommst du noch nicht hin. Merk dir die Stelle und komm später wieder!'
-      ],
+    { id: '1-2', area: 1, theme: 'river', song: 'river', map: [262, 424],
       map2d: [`
 ............f.f.........
 ...........====.........
@@ -181,8 +168,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 1-B */
-    { id: '1-B', area: 1, name: 'Baron Flatter', theme: 'river', song: 'boss', map: [356, 360], boss: 'flatter',
-      tips: [],
+    { id: '1-B', area: 1, theme: 'river', song: 'boss', map: [356, 360], boss: 'flatter',
       map2d: [`
 ........................
 ..===..............===..
@@ -195,12 +181,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 2-1 */
-    { id: '2-1', area: 2, name: 'Heiße Dünen', theme: 'desert', song: 'desert', map: [446, 338],
-      tips: [
-        'Stachelschweine bewegen sich nicht, aber sie niesen! Warte, bis die Stacheln weg sind.',
-        'Schnecken sind freundlich. Nur ihr Schleim ist schrecklich rutschig.',
-        'An Ranken kannst du klettern, sobald du es gelernt hast. Und nur mit langem Hals!'
-      ],
+    { id: '2-1', area: 2, theme: 'desert', song: 'desert', map: [446, 338],
       map2d: [`
 ..............f.f.......
 .............====.......
@@ -283,10 +264,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 2-2 */
-    { id: '2-2', area: 2, name: 'Sandsturm', theme: 'storm', song: 'desert', map: [548, 402], scroll: 1.7,
-      tips: [
-        'Der Sturm schiebt dich nach rechts, zurück geht es nicht. Bleib in Bewegung!'
-      ],
+    { id: '2-2', area: 2, theme: 'storm', song: 'desert', map: [548, 402], scroll: 1.7,
       map2d: [`
 ....................f.f.
 ...................====.
@@ -372,8 +350,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 2-B */
-    { id: '2-B', area: 2, name: 'Stachel-Stina', theme: 'desert', song: 'boss', map: [612, 324], boss: 'stina',
-      tips: [],
+    { id: '2-B', area: 2, theme: 'desert', song: 'boss', map: [612, 324], boss: 'stina',
       map2d: [`
 ........................
 ...====..........====...
@@ -386,11 +363,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 3-1 */
-    { id: '3-1', area: 3, name: 'Mondgipfel', theme: 'moon', song: 'night', map: [668, 224], env: { g: 0.2, jumpV: 9.2 },
-      tips: [
-        'So nah am Mond bist du federleicht. Hier springst du höher und weiter als je zuvor!',
-        'Mit dem Umhang kannst du gleiten: Halte die Sprungtaste gedrückt.'
-      ],
+    { id: '3-1', area: 3, theme: 'moon', song: 'night', map: [668, 224], env: { g: 0.2, jumpV: 9.2 },
       map2d: [`
 ..........f.............
 ........................
@@ -489,11 +462,7 @@ C...........................
     },
 
     /* ------------------------------------------------ 3-2 */
-    { id: '3-2', area: 3, name: 'Kopfüber-Schlucht', theme: 'gorge', song: 'night', map: [770, 262],
-      tips: [
-        'In dieser Schlucht steht manchmal die Welt auf dem Kopf. Lass dich nicht verwirren!',
-        'Hinauf geht es nur kletternd. Friss Kirschen und drücke an der Ranke nach oben.'
-      ],
+    { id: '3-2', area: 3, theme: 'gorge', song: 'night', map: [770, 262],
       map2d: [`
 .............f.f........
 ............====........
@@ -592,8 +561,7 @@ a.a....f.P.f.......c.c..
     },
 
     /* ------------------------------------------------ 3-B */
-    { id: '3-B', area: 3, name: 'Graf Grummel', theme: 'castle', song: 'boss', map: [858, 150], boss: 'grummel',
-      tips: [],
+    { id: '3-B', area: 3, theme: 'castle', song: 'boss', map: [858, 150], boss: 'grummel',
       map2d: [`
 ........................
 ..====............====..
@@ -605,6 +573,12 @@ a.a....f.P.f.......c.c..
 ########################`]
     }
   ];
+
+  /* Name und Tipps stehen in js/lang/ und folgen der gewählten Sprache */
+  G.STAGES.forEach(function (s) {
+    Object.defineProperty(s, 'name', { get: function () { return G.texts().stages[s.id].name; } });
+    Object.defineProperty(s, 'tips', { get: function () { return G.texts().stages[s.id].tips; } });
+  });
 
   /* Baut aus den Textkarten ein Level: Geländeraster plus Liste der Dinge darin. */
   G.buildLevel = function (stage) {

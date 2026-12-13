@@ -22,12 +22,12 @@
         var p = W.p;
         if (kind === 'c') {
           if (p.neck < G.P.NECK_MAX) p.neck++;
-          W.sfx('grow'); W.say(p.x, p.y - p.h - 20, 'Mjam!', '#e8253f'); this.gone = 240;
+          W.sfx('grow'); W.say(p.x, p.y - p.h - 20, G.tr('yum'), '#e8253f'); this.gone = 240;
         } else if (kind === 'a') {
           if (p.neck > 0) p.neck--;
-          W.sfx('shrink'); W.say(p.x, p.y - p.h - 20, 'Igitt!', '#b98500'); this.gone = 240;
+          W.sfx('shrink'); W.say(p.x, p.y - p.h - 20, G.tr('yuck'), '#b98500'); this.gone = 240;
         } else if (kind === 'r') {
-          W.ammo = 5; W.sfx('rainbow'); W.say(p.x, p.y - p.h - 20, 'Regenbogen!', '#9a5be0'); this.gone = W.boss ? 300 : 600;
+          W.ammo = 5; W.sfx('rainbow'); W.say(p.x, p.y - p.h - 20, G.tr('rainbow'), '#9a5be0'); this.gone = W.boss ? 300 : 600;
         } else { W.sfx('fruit'); W.addPoints(5, this.x, this.y); this.gone = -1; }
         if (!this.taken && kind === 'c') W.addPoints(5);
         this.taken = true;
@@ -74,7 +74,7 @@
       update: function (W) {
         if (!this.lit && near(W, this, 26) && Math.abs(W.p.y - this.y) < 100) {
           this.lit = true; W.checkpoint = { x: this.x, y: this.y };
-          W.sfx('lamp'); W.say(this.x, this.y - 96, 'Gemerkt!', '#d98c00');
+          W.sfx('lamp'); W.say(this.x, this.y - 96, G.tr('saved'), '#d98c00');
         }
       },
       draw: function (c, W) { A.lamp(c, this.x, this.y, this.lit, W.t); }
@@ -158,7 +158,7 @@
         if (!near(W, this, 620)) return;
         this.dir = W.p.x < this.x ? -1 : 1;
         if (++this.k === 165) {
-          W.sfx('sneeze'); W.say(this.x, this.y - 48, 'Hatschi!', '#8d5fb8');
+          W.sfx('sneeze'); W.say(this.x, this.y - 48, G.tr('sneeze'), '#8d5fb8');
           W.add(E.spike(this.x - 14, this.y - 24, -3.6, -2.6, 0.1));
           W.add(E.spike(this.x, this.y - 34, 0, -5.4, 0.13));
           W.add(E.spike(this.x + 14, this.y - 24, 3.6, -2.6, 0.1));

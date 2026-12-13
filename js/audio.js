@@ -133,10 +133,10 @@
     speechSynthesis.cancel();
     if (!G.opts.speech || !text) return;
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-DE';
-    var de = speechSynthesis.getVoices().filter(function (v) { return /^de/i.test(v.lang); });
+    u.lang = G.texts().voice;
+    var own = speechSynthesis.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === G.opts.lang; });
     // Bevorzugt Stimmen, die auf dem Gerät selbst laufen
-    u.voice = de.filter(function (v) { return v.localService; })[0] || de[0] || null;
+    u.voice = own.filter(function (v) { return v.localService; })[0] || own[0] || null;
     u.rate = 0.95;
     speechSynthesis.speak(u);
   }

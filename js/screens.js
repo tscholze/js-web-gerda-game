@@ -22,7 +22,7 @@
           var on = k === this.i, py = y + k * 56, gr = on ? Math.sin(t * 0.1) * 2 + 4 : 0;
           A.box(c, x - w / 2 - gr, py - gr / 2, w + gr * 2, 46 + gr, 23, on ? '#ffc933' : '#fff8ea', 3.5);
           G.text(c, items[k].label, items[k].value ? x - w / 2 + 26 : x, py + 31, 22, DARK, items[k].value ? 'left' : 'center');
-          if (items[k].value) G.text(c, items[k].value(), x + w / 2 - 26, py + 31, 22, items[k].value() === 'An' ? '#2f8f3a' : '#b0485a', 'right');
+          if (items[k].value) G.text(c, items[k].value(), x + w / 2 - 26, py + 31, 22, items[k].color ? items[k].color() : DARK, 'right');
           if (on) A.cherry(c, x - w / 2 - 28, py + 24, 1.15);
         }
       }
@@ -38,7 +38,7 @@
       c.fillStyle = ['#ffb52e', '#ff6f5e', '#5fc95a', '#3fa7e8', '#a06be0'][i]; c.fillText(ch, x, y);
     });
     c.restore();
-    G.text(c, 'Das Giraffen-Abenteuer', VW / 2, 180, 26, '#fff', 'center', DARK);
+    G.text(c, G.tr('subtitle'), VW / 2, 180, 26, '#fff', 'center', DARK);
   }
   function backdrop(c, t) { // Wiese hinter den Menüs
     G.drawBackground(c, 'village', t * 0.5, t);
@@ -51,17 +51,22 @@
     var t = 0, has = G.hasSave(), ask = null, items = [];
     G.audio.music('title');
     function fresh() { G.save = G.freshSave(); G.store(); G.go(S.scene('intro', function () { G.go(S.map()); })); }
-    if (has) items.push({ label: 'Weiterspielen', act: function () { G.loadSave(); G.go(S.map()); } });
-    items.push({ label: 'Neues Spiel', act: function () {
+    if (has) items.push({ label: G.tr('resume'), act: function () { G.loadSave(); G.go(S.map()); } });
+    items.push({ label: G.tr('newGame'), act: function () {
       if (!has) return fresh();
-      ask = menu([{ label: 'Lieber nicht', act: function () { ask = null; } }, { label: 'Ja, neu anfangen', act: fresh }], VW / 2, 330, 320);
+      ask = menu([{ label: G.tr('askNo'), act: function () { ask = null; } }, { label: G.tr('askYes'), act: fresh }], VW / 2, 330, 320);
     } });
-    items.push({ label: 'Optionen', act: function () { G.go(S.options(S.title)); } });
-    items.push({ label: 'Steuerung', act: function () { G.go(S.controls(S.title)); } });
+    items.push({ label: G.tr('options'), act: function () { G.go(S.options(S.title)); } });
+    items.push({ label: G.tr('controls'), act: function () { G.go(S.controls(S.title)); } });
     var m = menu(items, VW / 2, 226, 300);
     return {
       name: 'title',
-      step: function () { t++; if (ask) { if (hit('pause')) ask = null; else ask.step(); } else m.step(); },
+      step: function () {
+        t++;
+        if (ask) { if (hit('pause')) ask = null; else ask.step(); return; }
+        if (hit('lang')) { G.setLang(G.otherLang()); snd('ok'); G.go(S.title()); return; }
+        m.step();
+      },
       draw: function (c) {
         backdrop(c, t);
         A.gerda(c, 168, 474, { h: 134, t: t, scale: 1.7, phase: t * 0.13, walk: 0.8, cape: true, blink: t % 200 < 8 });
@@ -70,10 +75,14 @@
         title(c, t);
         if (ask) {
           A.box(c, 230, 226, 500, 224, 28, 'rgba(255,255,255,.97)', 4);
-          G.paragraph(c, 'Es gibt schon einen Spielstand. Wirklich von vorn beginnen?', VW / 2, 276, 420, 22, DARK, 'center');
+          G.paragraph(c, G.tr('askNew'), VW / 2, 276, 420, 22, DARK, 'center');
           ask.draw(c, t);
         } else m.draw(c, t);
-        G.text(c, 'Pfeiltasten: auswählen     Enter: bestätigen', VW / 2, 516, 17, '#fff', 'center', DARK);
+        G.text(c, G.tr('titleHelp'), VW / 2, 516, 17, '#fff', 'center', DARK);
+        // Sprachwechsel: Taste L, beschriftet in der jeweils anderen Sprache
+        A.box(c, VW - 164, 16, 148, 38, 19, 'rgba(255,255,255,.92)', 3);
+        A.box(c, VW - 154, 22, 28, 26, 8, '#ffe9a8', 2.4); G.text(c, 'L', VW - 140, 41, 17, DARK, 'center');
+        G.text(c, G.TEXTS[G.otherLang()].label, VW - 116, 42, 18, DARK);
       }
     };
   };
@@ -81,19 +90,19 @@
   /* ---------- Optionen ---------- */
   S.options = function (back) {
     var t = 0, o = G.opts;
-    function toggle(key) { return { value: function () { return o[key] ? 'An' : 'Aus'; }, act: function () { o[key] = !o[key]; G.storeOpts(); if (key === 'speech') G.audio.speak(o.speech ? 'Ich lese dir jetzt die Geschichte vor.' : ''); } }; }
-    function item(label, key) { var i = toggle(key); i.label = label; return i; }
-    var m = menu([item('Musik', 'music'), item('Geräusche', 'sfx'), item('Texte vorlesen', 'speech'), item('Immer rennen', 'autorun'),
-      { label: 'Zurück', act: function () { G.go(back()); } }], VW / 2, 200, 380);
+    function toggle(key) { return { value: function () { return G.tr(o[key] ? 'on' : 'off'); }, color: function () { return o[key] ? '#2f8f3a' : '#b0485a'; }, act: function () { o[key] = !o[key]; G.storeOpts(); if (key === 'speech') G.audio.speak(o.speech ? G.tr('speechOn') : ''); } }; }
+    function item(key) { var i = toggle(key); i.label = G.tr(key); return i; }
+    var lang = { label: G.tr('language'), value: function () { return G.texts().label; }, act: function () { G.setLang(G.otherLang()); G.go(S.options(back)); } };
+    var m = menu([lang, item('music'), item('sfx'), item('speech'), item('autorun'),
+      { label: G.tr('back'), act: function () { G.go(back()); } }], VW / 2, 146, 380);
     return {
       name: 'options',
       step: function () { t++; if (hit('pause')) G.go(back()); else m.step(); },
-      draw: function (c) { backdrop(c, t); G.text(c, 'Optionen', VW / 2, 130, 56, '#fff', 'center', DARK); m.draw(c, t); }
+      draw: function (c) { backdrop(c, t); G.text(c, G.tr('options'), VW / 2, 100, 56, '#fff', 'center', DARK); m.draw(c, t); }
     };
   };
 
   /* ---------- Steuerung ---------- */
-  var KEYS = [['← →', 'laufen'], ['Shift oder K', 'rennen'], ['Leertaste oder ↑', 'springen, mit Umhang gleiten'], ['↑ ↓', 'an Ranken klettern'], ['X oder J', 'Regenbogen spucken'], ['P oder Esc', 'Pause'], ['M', 'Ton an und aus']];
   S.controls = function (back) {
     var t = 0;
     return {
@@ -102,13 +111,13 @@
       draw: function (c) {
         backdrop(c, t);
         A.box(c, 170, 46, 620, 440, 30, 'rgba(255,255,255,.95)', 4);
-        G.text(c, 'Steuerung', VW / 2, 104, 40, DARK, 'center');
-        KEYS.forEach(function (k, i) {
+        G.text(c, G.tr('controls'), VW / 2, 104, 40, DARK, 'center');
+        G.tr('keys').forEach(function (k, i) {
           var y = 132 + i * 42;
           A.box(c, 206, y, 222, 33, 10, '#ffe9a8', 2.8); G.text(c, k[0], 317, y + 23, 18, DARK, 'center');
           G.text(c, k[1], 452, y + 23, 20, DARK, 'left');
         });
-        G.text(c, 'Enter: zurück', VW / 2, 462, 18, '#8a6a7a', 'center');
+        G.text(c, G.tr('keysBack'), VW / 2, 462, 18, '#8a6a7a', 'center');
       }
     };
   };
@@ -154,7 +163,7 @@
         });
         A.gerda(c, pos[0], pos[1] + 4, { h: 80, t: t, dir: dir, scale: 0.72, cape: G.hasCape(), phase: t * 0.2, walk: Math.min(1, Math.abs(G.STAGES[n].map[0] - pos[0]) / 20), blink: t % 180 < 8 });
 
-        [['Bambusland', 226, 250], ['Wüste', 500, 246], ['Nebelberge', 776, 92]].forEach(function (l) { G.text(c, l[0], l[1], l[2], 24, '#fff', 'center', DARK); });
+        [[G.tr('area1'), 226, 250], [G.tr('area2'), 500, 246], [G.tr('area3'), 726, 92]].forEach(function (l) { G.text(c, l[0], l[1], l[2], 24, '#fff', 'center', DARK); });
         // Kopfzeile
         A.box(c, 14, 12, 250, 44, 22, 'rgba(255,255,255,.95)', 3.5);
         A.heart(c, 42, 36, 1.2); G.text(c, '× ' + G.save.lives, 60, 42, 20, DARK);
@@ -162,9 +171,9 @@
         // Infokasten
         var s = ST[n];
         A.box(c, 210, 462, 540, 62, 24, 'rgba(255,255,255,.96)', 3.5);
-        G.text(c, (s.boss ? 'Boss: ' : s.id + '  ') + s.name, 236, 488, 22, DARK);
-        G.text(c, s.boss ? (G.save.cleared[s.id] ? 'Schon geschafft. Noch eine Runde?' : 'Bist du bereit?') : 'Pandas: ' + G.bitCount(G.save.pandas[s.id] || 0) + ' von 3', 236, 512, 17, '#7a5a6a');
-        G.text(c, 'Enter: los!', 726, 500, 20, '#2f8f3a', 'right');
+        G.text(c, (s.boss ? G.tr('bossPrefix') : s.id + '  ') + s.name, 236, 488, 22, DARK);
+        G.text(c, s.boss ? (G.save.cleared[s.id] ? G.tr('bossDone') : G.tr('bossReady')) : G.tr('pandasOf3', G.bitCount(G.save.pandas[s.id] || 0)), 236, 512, 17, '#7a5a6a');
+        G.text(c, G.tr('go'), 726, 500, 20, '#2f8f3a', 'right');
         if (noteT > 0) { A.box(c, 250, 396, 460, 48, 24, '#fff3c4', 3.5); G.text(c, note, VW / 2, 427, 19, DARK, 'center'); }
       }
     };
@@ -263,8 +272,8 @@
         }
         var left = Math.floor(shown);
         lines.forEach(function (l, j) { G.text(c, l.slice(0, Math.max(0, left)), x + 24, y + 36 + j * 30, 22, DARK); left -= l.length + 1; });
-        if (shown >= p.text.length) G.text(c, 'Enter ▸', x + w - 20, y + h - 8 + Math.sin(t * 0.12) * 2, 14, '#a0708a', 'right');
-        G.text(c, 'Esc: überspringen', VW - 36, VH - 32, 14, '#fff', 'right', DARK);
+        if (shown >= p.text.length) G.text(c, G.tr('next'), x + w - 20, y + h - 8 + Math.sin(t * 0.12) * 2, 14, '#a0708a', 'right');
+        G.text(c, G.tr('skip'), VW - 36, VH - 32, 14, '#fff', 'right', DARK);
       }
     };
   };

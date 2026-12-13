@@ -1,5 +1,7 @@
 # Gerda – Spielkonzept
 
+![Gerda – Das Giraffen-Abenteuer](images/logo-de.png)
+
 Ein 2D-Jump'n'Run für Kinder von 7 bis 14 und alle, die gern zwischendurch spielen. Läuft ohne Installation im Browser und wird mit der Tastatur gesteuert.
 
 Grundlage sind die Konzeptfolien einer studentischen Gruppenarbeit aus der Vorlesung „Game Development“ Anfang der 2010er-Jahre. Figuren und Orte fremder Marken wurden durch eigene ersetzt. Grafiken, Musik und Texte sind für dieses Spiel neu entstanden.

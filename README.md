@@ -8,11 +8,14 @@
 
 <p align="center">
   <a href="https://tscholze.github.io/js-web-gerda-game/"><strong>▶ Play Gerda in your browser</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://tscholze.github.io/js-web-gerda-game/?lang=de">Auf Deutsch spielen</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/tscholze/js-web-gerda-game/actions/workflows/pages.yml"><img src="https://github.com/tscholze/js-web-gerda-game/actions/workflows/pages.yml/badge.svg" alt="Deployment status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <a href="https://github.com/tscholze/js-web-gerda-game/releases/latest"><img src="https://img.shields.io/github/v/release/tscholze/js-web-gerda-game" alt="Latest release"></a>
 </p>
 
 ## What this game is about
@@ -31,11 +34,13 @@ She does not have to be "fixed" to become the hero of this story, and she does n
 | | |
 |---|---|
 | ![Gerda wades through a deep river while a panda child waves from the bank](docs/images/story-river.png) | ![Gerda under water in a level, only her head is above the surface](docs/images/level-river.png) |
-| ![World map with the bamboo land, the desert and the misty mountains](docs/images/world-map.png) | ![Gerda talks to Count Grummel the elephant in his castle](docs/images/story-castle.png) |
+| ![World map with the bamboo land, the desert and the Foggy Mountains](docs/images/world-map.png) | ![Gerda talks to Count Grumble the elephant in his castle](docs/images/story-castle.png) |
 
 ## How to play
 
-Open the [online version](https://tscholze.github.io/js-web-gerda-game/), or clone the repository and double-click `index.html`. There is nothing to install or build, and no server is needed. You need a keyboard. The texts in the game are in German.
+Open the [online version](https://tscholze.github.io/js-web-gerda-game/), or clone the repository and double-click `index.html`. There is nothing to install or build, and no server is needed. You need a keyboard. A ready-to-play ZIP file is attached to every [release](https://github.com/tscholze/js-web-gerda-game/releases).
+
+**Languages:** The game is in English and German. Press L in the main menu or use *Options → Language* to switch, or open the game with [`?lang=de`](https://tscholze.github.io/js-web-gerda-game/?lang=de). Your choice in the game is remembered.
 
 | Key | Action |
 |---|---|
@@ -46,13 +51,14 @@ Open the [online version](https://tscholze.github.io/js-web-gerda-game/), or clo
 | X or J | Spit a rainbow |
 | P or Esc | Pause |
 | M | Sound on and off |
+| L | Switch the language (main menu) |
 | Enter | Confirm |
 
 - **Cherries** make Gerda's neck longer: she can wade through deep water, reach high fruit and climb vines.
 - **Bananas** make it shorter: she fits through low tunnels.
 - **Free the pandas.** Four of the six in an area open the way to its boss.
 
-There are three areas with six levels and three bosses. There is no time limit and no blood, and the game can read its story aloud (see *Optionen*). Your progress is stored only in your own browser.
+There are three areas with six levels and three bosses. There is no time limit and no blood, and the game can read its story aloud (see *Options*). Your progress is stored only in your own browser.
 
 ## The story behind it
 
@@ -67,11 +73,12 @@ Plain HTML, CSS and JavaScript on a 2D canvas. There are no dependencies, no bui
 | Path | Content |
 |---|---|
 | `js/core.js` | Constants, keyboard, save game, progress |
+| `js/i18n.js`, `js/lang/` | Language switching, all texts in English and German |
 | `js/audio.js` | Sounds, melodies, reading aloud |
 | `js/art.js` | Characters and items |
 | `js/scenery.js` | Backgrounds, tiles, water, world map |
 | `js/levels.js` | Levels as text maps |
-| `js/story.js` | Story scenes and messages |
+| `js/story.js` | Story scenes |
 | `js/player.js` | Gerda's movement |
 | `js/entities.js`, `js/bosses.js` | Enemies, items, bosses |
 | `js/world.js` | Game rules, camera, HUD |
@@ -80,9 +87,11 @@ Plain HTML, CSS and JavaScript on a 2D canvas. There are no dependencies, no bui
 
 **Changing levels:** The levels in `js/levels.js` are text maps, the characters are explained at the top of the file. After a change, open `tests/index.html` in your browser. It checks the game rules and whether every goal and every panda can be reached, which takes about half a minute.
 
+**Adding or changing texts:** All visible texts are in `js/lang/en.js` and `js/lang/de.js`. Both files have the same structure, and the tests check that nothing is missing.
+
 **Testing later levels:** `index.html?debug` unlocks all levels on the map.
 
-**Deployment:** Every push to `main` publishes the game to GitHub Pages using [this workflow](.github/workflows/pages.yml).
+**Deployment:** Every push to `main` publishes the game to GitHub Pages using [this workflow](.github/workflows/pages.yml). Every version tag such as `v0.2` creates a release with the matching section of the [changelog](CHANGELOG.md).
 
 ## License
 

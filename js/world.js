@@ -42,7 +42,7 @@
       s.points += n; W.gained += n;
       if (x !== undefined) W.say(x, y - 14, '+' + n, '#ff9f2e');
       if (Math.floor(s.points / 100) > before) {
-        s.lives = Math.min(99, s.lives + 1); W.sfx('life'); W.say(W.p.x, W.p.y - W.p.h - 40, 'Extraleben!', '#ff5470');
+        s.lives = Math.min(99, s.lives + 1); W.sfx('life'); W.say(W.p.x, W.p.y - W.p.h - 40, G.tr('extraLife'), '#ff5470');
       }
     };
     W.freePanda = function (e) {

@@ -2,6 +2,23 @@
 
 All notable changes to this game are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2] - 2026-12-13
+
+Gerda now speaks English, and she still speaks German.
+
+### Added
+
+- English version of the whole game: menus, story, tips, level names and messages
+- Language switch: press L in the main menu, use *Options → Language*, or open the game with `?lang=de`. The choice in the game is remembered.
+- Reading aloud uses an English or German voice to match the selected language
+- English logo and screenshots
+- Tests that check that both languages are complete
+
+### Changed
+
+- English is now the default language. To keep playing in German, switch once as described above. Saved games are not affected.
+- Some characters and places have their own names in English, for example Count Grumble (Graf Grummel), Professor Glowfin (Professor Funzel) and the Foggy Mountains (Nebelberge)
+
 ## [0.1] - 2026-12-13
 
 The first playable version of Gerda, more than a decade after the original concept.
@@ -22,4 +39,5 @@ The first playable version of Gerda, more than a decade after the original conce
 - The game is in German.
 - A keyboard is required.
 
+[0.2]: https://github.com/tscholze/js-web-gerda-game/releases/tag/v0.2
 [0.1]: https://github.com/tscholze/js-web-gerda-game/releases/tag/v0.1

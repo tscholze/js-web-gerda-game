@@ -29,7 +29,7 @@
   /* ---------- Baron Flatter ---------- */
   B.flatter = function (th) {
     return base({
-      type: 'boss', name: 'Baron Flatter', hp: 6, x: th.x, y: 170, ph: 1, state: 'hover', dir: -1,
+      type: 'boss', name: G.texts().stages['1-B'].name, hp: 6, x: th.x, y: 170, ph: 1, state: 'hover', dir: -1,
       box: function () { return { x: this.x - 34, y: this.y - 34, w: 68, h: 68 }; },
       update: function (W) {
         this.k++; if (this.flash > 0) this.flash--;
@@ -44,7 +44,7 @@
           if (this.k > (weak ? 200 : 260)) this.go('warn');
         } else if (s === 'warn') {
           this.dir = W.p.x < this.x ? -1 : 1; this.y -= 0.5;
-          if (this.k === 1) W.say(this.x, this.y - 60, 'Achtung!', '#e2344f');
+          if (this.k === 1) W.say(this.x, this.y - 60, G.tr('watchOut'), '#e2344f');
           if (this.k > 45) { this.tx = G.clamp(W.p.x, LEFT, RIGHT); this.sx = this.x; this.sy = this.y; this.go('swoop'); }
         } else if (s === 'swoop') {
           var q = Math.min(1, this.k / 48);
@@ -68,7 +68,7 @@
   /* ---------- Stachel-Stina ---------- */
   B.stina = function (th) {
     return base({
-      type: 'boss', name: 'Stachel-Stina', hp: 6, x: th.x, y: th.y, state: 'idle', dir: -1, volleys: 0, rolls: 0, rot: 0,
+      type: 'boss', name: G.texts().stages['2-B'].name, hp: 6, x: th.x, y: th.y, state: 'idle', dir: -1, volleys: 0, rolls: 0, rot: 0,
       box: function () { return this.state === 'roll' ? { x: this.x - 30, y: this.y - 66, w: 60, h: 66 } : { x: this.x - 44, y: this.y - 74, w: 88, h: 74 }; },
       untouchable: function () { return this.state === 'roll'; },
       update: function (W) {
@@ -79,9 +79,9 @@
           this.dir = W.p.x < this.x ? -1 : 1;
           if (this.k > (weak ? 45 : 65)) { if (this.volleys >= 2) { this.volleys = 0; this.go('curl'); } else this.go('puff'); }
         } else if (s === 'puff') {
-          if (this.k === 1) W.say(this.x, this.y - 110, 'Ha… ha…', '#8d5fb8');
+          if (this.k === 1) W.say(this.x, this.y - 110, G.tr('sneezeSoon'), '#8d5fb8');
           if (this.k > 48) {
-            W.sfx('sneeze'); W.say(this.x, this.y - 110, 'HATSCHI!', '#e2344f'); W.shake = 6;
+            W.sfx('sneeze'); W.say(this.x, this.y - 110, G.tr('sneezeBig'), '#e2344f'); W.shake = 6;
             var n = weak ? 7 : 5;
             for (var i = 0; i < n; i++) {
               var a = Math.PI + (i + 0.5) / n * Math.PI;
@@ -90,7 +90,7 @@
             this.volleys++; this.go('idle');
           }
         } else if (s === 'curl') {
-          if (this.k === 1) W.say(this.x, this.y - 110, 'Kugelalarm!', '#e2344f');
+          if (this.k === 1) W.say(this.x, this.y - 110, G.tr('ballAlarm'), '#e2344f');
           if (this.k > 42) { this.dir = W.p.x < this.x ? -1 : 1; this.rolls = weak ? 2 : 1; this.go('roll'); }
         } else if (s === 'roll') {
           this.x += this.dir * 6; this.rot += this.dir * 0.17;
@@ -139,7 +139,7 @@
   }
   B.grummel = function (th) {
     return base({
-      type: 'boss', name: 'Graf Grummel', hp: 6, x: th.x, y: th.y, state: 'idle', dir: -1, phase: 0, n: 0, took: 0,
+      type: 'boss', name: G.texts().stages['3-B'].name, hp: 6, x: th.x, y: th.y, state: 'idle', dir: -1, phase: 0, n: 0, took: 0,
       box: function () { return { x: this.x - 50, y: this.y - 98, w: 108, h: 98 }; },
       soft: function () { return this.state === 'dreamy' || this.state === 'sneeze'; },
       update: function (W) {
@@ -155,19 +155,19 @@
           }
         } else if (s === 'warn') {
           this.phase += 0.4;
-          if (this.k === 1) W.say(this.x, this.y - 170, 'Törööö!', '#e2344f');
+          if (this.k === 1) W.say(this.x, this.y - 170, G.tr('trumpet'), '#e2344f');
           if (this.k > 50) this.go('charge');
         } else if (s === 'charge') {
           this.x += this.dir * (weak ? 7.4 : 6.4); this.phase += 0.35;
           if (this.k % 14 === 0) W.sfx('stone');
           W.ents.forEach(function (e) { // Kirschen bringen ihn zum Niesen
             if (b.state === 'charge' && e.type === 'item' && e.kind === 'c' && !e.gone && Math.abs(e.x - b.x) < 30) {
-              e.gone = 600; W.sfx('sneeze'); W.say(b.x, b.y - 170, 'Kirschen?! Hatschi!', '#e8253f'); b.go('sneeze');
+              e.gone = 600; W.sfx('sneeze'); W.say(b.x, b.y - 170, G.tr('cherrySneeze'), '#e8253f'); b.go('sneeze');
             }
           });
           if (this.x < LEFT + 10 || this.x > RIGHT - 10) { this.x = G.clamp(this.x, LEFT + 10, RIGHT - 10); W.shake = 10; W.sfx('stomp'); this.go('idle'); }
         } else if (s === 'lift') {
-          if (this.k === 1) W.say(this.x, this.y - 170, 'Stampf!', '#e2344f');
+          if (this.k === 1) W.say(this.x, this.y - 170, G.tr('stomp'), '#e2344f');
           if (this.k === 45 || (weak && this.k === 85)) {
             W.shake = 14; W.sfx('stomp'); W.add(wave(this.x - 40, this.y, -1)); W.add(wave(this.x + 40, this.y, 1));
           }
@@ -180,13 +180,13 @@
           }
           if (this.k > (weak ? 170 : 125)) this.go('idle');
         } else if (s === 'dreamy' || s === 'sneeze') {
-          if (s === 'dreamy' && this.k === 1) { W.say(this.x, this.y - 170, 'Ach, wie schön…', '#9a5be0'); W.sfx('free'); }
+          if (s === 'dreamy' && this.k === 1) { W.say(this.x, this.y - 170, G.tr('dreamy'), '#9a5be0'); W.sfx('free'); }
           if (this.k > (s === 'dreamy' ? 230 : 130) || this.took >= 2) this.go('idle');
         } else this.tickBeaten(W);
       },
       hitBy: function (shot, W) {
         if (this.soft()) { if (this.damage(W)) this.took++; }
-        else if (this.state !== 'beaten') { W.sfx('empty'); W.say(this.x, this.y - 170, 'Pah!', '#5d6f92'); }
+        else if (this.state !== 'beaten') { W.sfx('empty'); W.say(this.x, this.y - 170, G.tr('unmoved'), '#5d6f92'); }
         return true;
       },
       draw: function (c, W) {

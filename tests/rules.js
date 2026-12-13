@@ -46,7 +46,7 @@
       var i = G.STAGES.indexOf(G.stageById('1-B'));
       G.save = G.freshSave(); G.save.cleared = { '1-1': true, '1-2': true }; G.save.pandas = { '1-1': 7 };
       var shut = G.lockReason(i); G.save.pandas['1-2'] = 1;
-      return /noch 1 Panda /.test(shut) && G.lockReason(i) === null;
+      return shut === G.tr('lockedBoss', 1) && G.lockReason(i) === null;
     },
     'Kaputter Spielstand führt nicht zum Absturz': function () {
       var key = 'gerda.spielstand.v1', old = null, ok = true;
@@ -57,6 +57,20 @@
       });
       if (old === null) localStorage.removeItem(key); else localStorage.setItem(key, old);
       return ok;
+    },
+    'Beide Sprachen haben dieselben Texte': function () {
+      function same(a, b) {
+        if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) return false;
+        if (typeof a === 'string') return !!a.trim() && !!b.trim();
+        if (typeof a === 'function') return !!a(2) && !!b(2);
+        var k = Object.keys(a); return k.length === Object.keys(b).length && k.every(function (q) { return q in b && same(a[q], b[q]); });
+      }
+      return same(G.TEXTS.en, G.TEXTS.de) && Object.keys(G.SCENES).every(function (k) { return G.TEXTS.en.scenes[k].length === G.SCENES[k].length; });
+    },
+    'Sprache wechselt alle Texte': function () {
+      var old = G.opts.lang, st = G.stageById('1-2'), got = ['en', 'de'].map(function (l) { G.opts.lang = l; return [st.name, st.tips[0], G.SCENES.intro[0].text, G.MSG.win[0], G.tr('newGame')]; });
+      G.opts.lang = old;
+      return got[0].every(function (v, i) { return v && got[1][i] && v !== got[1][i]; });
     },
     'Alle Szenen nennen vorhandene Sprecher': function () {
       return Object.keys(G.SCENES).every(function (k) { return G.SCENES[k].every(function (p) { return p.text && (p.who === undefined || p.cast[p.who]); }); });

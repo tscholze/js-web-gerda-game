@@ -37,7 +37,8 @@ window.Gerda = window.Gerda || {};
     KeyX: 'shoot', KeyJ: 'shoot',
     Enter: 'ok', NumpadEnter: 'ok',
     Escape: 'pause', KeyP: 'pause',
-    KeyM: 'mute'
+    KeyM: 'mute',
+    KeyL: 'lang'
   };
   var down = {};      // Taste (code) -> gedrückt
   var pressed = {};   // Aktion -> seit dem letzten Schritt neu gedrückt
@@ -111,7 +112,8 @@ window.Gerda = window.Gerda || {};
     music: o.music !== false,
     sfx: o.sfx !== false,
     speech: o.speech === true,
-    autorun: o.autorun === true
+    autorun: o.autorun === true,
+    lang: o.lang === 'de' ? 'de' : 'en'
   };
   G.storeOpts = function () { write(OPT_KEY, G.opts); };
 
@@ -130,10 +132,10 @@ window.Gerda = window.Gerda || {};
   G.lockReason = function (i) {
     if (G.debug) return null;
     var s = G.STAGES[i];
-    if (i > 0 && !G.save.cleared[G.STAGES[i - 1].id]) return 'Schaffe zuerst „' + G.STAGES[i - 1].name + '“.';
+    if (i > 0 && !G.save.cleared[G.STAGES[i - 1].id]) return G.tr('lockedStage', G.STAGES[i - 1].name);
     if (s.boss) {
       var missing = G.PANDAS_FOR_BOSS - G.pandasIn(s.area);
-      if (missing > 0) return 'Befreie noch ' + missing + (missing === 1 ? ' Panda' : ' Pandas') + ' in diesem Gebiet.';
+      if (missing > 0) return G.tr('lockedBoss', missing);
     }
     return null;
   };

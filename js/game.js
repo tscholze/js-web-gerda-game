@@ -38,15 +38,15 @@
       G.save.lives = 5; G.store();
       G.audio.speak('');
       end = { kind: 'over', t: 0, text: G.pick(G.MSG.over) };
-      end.menu = S.menu([{ label: 'Noch einmal', act: function () { G.startStage(index); } }, { label: 'Zur Karte', act: toMap }], VW / 2, 330, 300);
+      end.menu = S.menu([{ label: G.tr('again'), act: function () { G.startStage(index); } }, { label: G.tr('toMap'), act: toMap }], VW / 2, 330, 300);
     }
     function toMap() { G.store(); G.audio.speak(''); G.go(S.map()); }
     function openPause() {
       G.audio.play('move');
       pause = S.menu([
-        { label: 'Weiter', act: function () { pause = null; } },
-        { label: 'Neu starten', act: function () { G.startStage(index); } },
-        { label: 'Zur Karte', act: toMap }
+        { label: G.tr('resumeLevel'), act: function () { pause = null; } },
+        { label: G.tr('restart'), act: function () { G.startStage(index); } },
+        { label: G.tr('toMap'), act: toMap }
       ], VW / 2, 236, 300);
     }
 
@@ -80,7 +80,7 @@
         }
         if (pause) {
           c.fillStyle = 'rgba(29,36,64,.55)'; c.fillRect(0, 0, VW, VH);
-          A.box(c, 280, 130, 400, 300, 30, 'rgba(255,255,255,.96)', 4); G.text(c, 'Pause', VW / 2, 194, 42, DARK, 'center'); pause.draw(c, t);
+          A.box(c, 280, 130, 400, 300, 30, 'rgba(255,255,255,.96)', 4); G.text(c, G.tr('pause'), VW / 2, 194, 42, DARK, 'center'); pause.draw(c, t);
         }
         if (end) drawEnd(c);
       }
@@ -90,24 +90,24 @@
       var win = end.kind === 'win', q = Math.min(1, end.t / 25);
       c.save(); c.translate(VW / 2, 270); c.scale(q, q); c.translate(-VW / 2, -270);
       A.box(c, 210, 110, 540, 340, 34, 'rgba(255,255,255,.97)', 4.5);
-      G.text(c, win ? (stage.boss ? 'Gewonnen!' : 'Geschafft!') : 'Kleine Pause?', VW / 2, 172, 44, win ? '#2f9a3a' : '#c0476a', 'center');
+      G.text(c, G.tr(win ? (stage.boss ? 'wonBoss' : 'wonLevel') : 'overTitle'), VW / 2, 172, 44, win ? '#2f9a3a' : '#c0476a', 'center');
       G.paragraph(c, end.text, VW / 2, 208, 470, 22, DARK, 'center');
       if (win) {
         if (!stage.boss) {
           var bits = G.save.pandas[stage.id] || 0;
           for (var i = 0; i < 3; i++) { c.globalAlpha = bits >> i & 1 ? 1 : 0.2; A.panda(c, 384 + i * 96, 322, { t: t, scale: 1.45, happy: !!(bits >> i & 1), scarf: A.SCARVES[(i + index * 2) % 6] }); }
           c.globalAlpha = 1;
-          G.text(c, '+' + W.gained + ' Punkte', VW / 2, 366, 24, '#d98c00', 'center');
+          G.text(c, G.tr('points', W.gained), VW / 2, 366, 24, '#d98c00', 'center');
           var need = G.PANDAS_FOR_BOSS - G.pandasIn(stage.area);
-          if (stage.id.charAt(2) === '2') G.text(c, need > 0 ? 'Für den Boss fehlen noch ' + need + (need === 1 ? ' Panda.' : ' Pandas.') : 'Der Weg zum Boss ist frei!', VW / 2, 396, 18, '#7a5a6a', 'center');
+          if (stage.id.charAt(2) === '2') G.text(c, need > 0 ? G.tr('bossMissing', need) : G.tr('bossOpen'), VW / 2, 396, 18, '#7a5a6a', 'center');
         } else {
           A.gerda(c, 470, 350, { h: 112, t: t, cape: G.hasCape(), happy: true });
           for (i = 0; i < 5; i++) A.star(c, 350 + i * 65, 372 + Math.sin(t * 0.08 + i) * 5, 11, '#ffc933', 2.4);
         }
-        if (end.t > 60) G.text(c, 'Enter: weiter', VW / 2, 430, 18, '#8a6a7a', 'center');
+        if (end.t > 60) G.text(c, G.tr('proceed'), VW / 2, 430, 18, '#8a6a7a', 'center');
       } else {
         A.gerda(c, 340, 300, { h: 68, t: t, shiver: 0 });
-        G.text(c, 'Du bekommst 5 neue Leben.', VW / 2 + 40, 286, 20, '#7a5a6a', 'center');
+        G.text(c, G.tr('newLives'), VW / 2 + 40, 286, 20, '#7a5a6a', 'center');
         end.menu.draw(c, t);
       }
       c.restore();
@@ -131,7 +131,7 @@
     ctx.setTransform(w / VW, 0, 0, h / VH, 0, 0);
     ctx.globalAlpha = 1;
     screen.draw(ctx);
-    if (muteT > 0) { A.box(ctx, VW / 2 - 80, 60, 160, 40, 20, 'rgba(255,255,255,.95)', 3); G.text(ctx, G.opts.sfx ? 'Ton an' : 'Ton aus', VW / 2, 87, 20, DARK, 'center'); }
+    if (muteT > 0) { A.box(ctx, VW / 2 - 80, 60, 160, 40, 20, 'rgba(255,255,255,.95)', 3); G.text(ctx, G.tr(G.opts.sfx ? 'soundOn' : 'soundOff'), VW / 2, 87, 20, DARK, 'center'); }
   }
   function frame(now) {
     requestAnimationFrame(frame);
@@ -145,6 +145,7 @@
   G.tick = function (n) { for (var i = 0; i < (n || 1); i++) tick(); };
   G.render = render;
 
+  G.labelPage();
   G.loadSave();
   G.go(S.title());
   if (!G.manual) requestAnimationFrame(function (now) { last = now; frame(now); });
