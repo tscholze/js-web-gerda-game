@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Gerda – Leveltest</title>
+  <style>
+    body { font: 15px/1.5 "Trebuchet MS", Verdana, sans-serif; margin: 24px; background: #fffaf0; color: #3a2430; }
+    table { border-collapse: collapse; margin: 16px 0; }
+    td, th { border: 2px solid #3a2430; padding: 6px 12px; text-align: left; vertical-align: top; }
+    .ok { background: #c9f2c4; } .bad { background: #ffc9c9; }
+    #game { position: absolute; left: -2000px; width: 960px; height: 540px; }
+  </style>
+</head>
+<body>
+  <h1>Gerda: Leveltest</h1>
+  <p>Prüft mit der echten Spielphysik, ob Ziel und Pandas jedes Levels mit den bis dahin gelernten Fähigkeiten erreichbar sind. Gegner werden dabei nicht berücksichtigt. Dein Spielstand bleibt unverändert.</p>
+  <p id="state">Läuft …</p>
+  <table><thead><tr><th>Level</th><th>Aufbau</th><th>Ziel</th><th>Pandas erreichbar</th><th>Zum Boss</th></tr></thead><tbody id="out"></tbody></table>
+  <h2>Spielregeln</h2>
+  <ul id="rules"></ul>
+  <canvas id="game"></canvas>
+  <script>window.Gerda = { manual: true };</script>
+  <script src="../js/core.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/art.js"></script>
+  <script src="../js/scenery.js"></script>
+  <script src="../js/levels.js"></script>
+  <script src="../js/story.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/entities.js"></script>
+  <script src="../js/bosses.js"></script>
+  <script src="../js/world.js"></script>
+  <script src="../js/screens.js"></script>
+  <script src="../js/game.js"></script>
+  <script src="solver.js"></script>
+  <script src="bot.js"></script>
+  <script src="rules.js"></script>
+  <script src="run.js"></script>
+</body>
+</html>
